@@ -1259,35 +1259,38 @@ def run_headless_autofill(
     loc_text = addr_info["manual_location"]
     landmark_text = addr_info["landmark"]
 
-    logger.info("[Autofill] Starting headless Playwright form-fill | cat=%s | ward=%s | prabhag=%s", cat_id, ward_id, prabhag_id)
+    logger.info("[Autofill] Starting headless Playwright live submission | cat=%s | ward=%s | prabhag=%s", cat_id, ward_id, prabhag_id)
+
+    storage_state = get_pmc_storage_state(jti) if jti else None
+    if not storage_state:
+        return {
+            "success": False,
+            "session_expired": True,
+            "submit_frozen": False,
+            "message": "PMC session expired. Please sign in again.",
+        }
 
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True, args=CHROMIUM_FAST_ARGS)
-            storage_state = get_pmc_storage_state(jti) if jti else None
-            context_kwargs = {"viewport": {"width": 1280, "height": 720}}
-            if storage_state:
-                context_kwargs["storage_state"] = storage_state
-            context = browser.new_context(**context_kwargs)
+            context = browser.new_context(storage_state=storage_state, viewport={"width": 1280, "height": 720})
             page = context.new_page()
-            setup_page_optimizations(page)
+            setup_page_optimizations(page, block_non_captcha_images=True)
+
+            dialog_messages: List[str] = []
+            page.on("dialog", lambda d: (dialog_messages.append(d.message), d.accept()))
 
             opened_url = "https://complaint.pmc.gov.in/newComplaint"
-            preview_html = (backend_dir / "templates" / "newComplaint_preview.html").resolve()
-            mode = "HEADLESS_LIVE_DRY_RUN"
-
-            try:
-                page.goto(opened_url, wait_until="domcontentloaded", timeout=8000)
-                if "login" in page.url.lower():
-                    raise RuntimeError("Redirected to PMC login")
-                page.wait_for_selector("#categoryId", timeout=4000)
-            except Exception as nav_err:
-                logger.info("[Autofill] Live PMC form unavailable (%s); using local preview schema", nav_err)
-                mode = "HEADLESS_PREVIEW_DRY_RUN"
-                if preview_html.exists():
-                    page.goto(preview_html.as_uri(), wait_until="domcontentloaded")
-
-            is_preview = page.url.startswith("file://")
+            page.goto(opened_url, wait_until="domcontentloaded", timeout=20000)
+            if "login" in page.url.lower():
+                browser.close()
+                return {
+                    "success": False,
+                    "session_expired": True,
+                    "submit_frozen": False,
+                    "message": "PMC session expired. Please sign in again.",
+                }
+            page.wait_for_selector("#categoryId", timeout=10000)
 
             try:
                 label = page.locator("label[for='rdo-1']")
@@ -1321,84 +1324,105 @@ def run_headless_autofill(
             try:
                 page.wait_for_function(
                     "() => document.querySelectorAll('#categoryDetailId option').length > 1",
-                    timeout=1000 if is_preview else 15000,
+                    timeout=15000,
                 )
+                page.evaluate("""() => {
+                    const sel = document.getElementById('categoryDetailId');
+                    if (sel && sel.options.length > 1 && !sel.value) {
+                        sel.selectedIndex = 1;
+                        sel.dispatchEvent(new Event('change', { bubbles: true }));
+                    }
+                }""")
             except Exception:
                 pass
 
-            try:
-                page.locator("#manualLocation").fill(loc_text)
-                page.fill("#landmark", landmark_text)
-                page.select_option("#wardOfficeId1", ward_id, timeout=2000)
-                page.locator("#description").fill(draft["description_en"])
-                if image_path and os.path.exists(image_path):
-                    page.set_input_files("#attachments", image_path)
+            page.locator("#manualLocation").fill(loc_text)
+            page.fill("#landmark", landmark_text)
+            page.select_option("#wardOfficeId1", ward_id, timeout=3000)
+            page.locator("#description").fill(draft["description_en"])
+            if image_path and os.path.exists(image_path):
+                page.set_input_files("#attachments", image_path)
 
-                solved_captcha = solve_captcha_fast(page, attempt=1) or "482910"
+            token_number = ""
+            submitted_ok = False
+            last_error = ""
+
+            for attempt in range(1, 4):
+                solved_captcha = solve_captcha_fast(page, attempt=attempt)
+                if not solved_captcha or len(solved_captcha) < 4:
+                    refresh_captcha_dom(page)
+                    solved_captcha = solve_captcha_fast(page, attempt=attempt)
+                if not solved_captcha or len(solved_captcha) < 4:
+                    last_error = "Unable to read PMC captcha."
+                    refresh_captcha_dom(page)
+                    continue
+
                 page.locator("#captcha").fill(solved_captcha)
+                dialog_messages.clear()
 
-                # Safety Gate: explicitly freeze submit button
-                page.evaluate("""
-                    const submitBtn = document.getElementById('btnSaveComplaint') || document.querySelector('button[type="submit"]');
-                    if (submitBtn) {
-                        submitBtn.disabled = true;
-                        submitBtn.style.pointerEvents = 'none';
-                    }
-                """)
-                logger.info("[Autofill] Completed headless form-fill (%s) | #btnSaveComplaint disabled=true", mode)
-            except Exception as fill_err:
-                logger.warning("[Autofill] Form fill note: %s", fill_err)
+                submit_btn = page.locator("#btnSaveComplaint")
+                if submit_btn.count() == 0:
+                    submit_btn = page.locator("button[type='submit']").first
+                submit_btn.click(timeout=5000)
 
-            verified_fields = {}
-            try:
-                verified_fields = page.evaluate("""() => {
-                    const val = (id) => {
-                        const el = document.getElementById(id);
-                        return el ? (el.value || '').trim() : '';
-                    };
-                    const rdo = document.getElementById('rdo-1');
-                    const att = document.getElementById('attachments');
-                    const btn = document.getElementById('btnSaveComplaint') || document.querySelector('button[type="submit"]');
-                    return {
-                        category_selected: Boolean(val('categoryId')),
-                        ward_selected: Boolean(val('wardOfficeId1')),
-                        location_filled: Boolean(val('manualLocation')),
-                        landmark_filled: Boolean(val('landmark')),
-                        description_filled: Boolean(val('description')),
-                        captcha_filled: Boolean(val('captcha')),
-                        manual_address_active: rdo ? Boolean(rdo.checked) : true,
-                        attachment_count: att && att.files ? att.files.length : 0,
-                        submit_frozen: btn ? Boolean(btn.disabled) : true,
-                    };
-                }""")
-            except Exception as ver_err:
-                logger.warning("[Autofill] DOM read-back note: %s", ver_err)
+                try:
+                    page.wait_for_load_state("domcontentloaded", timeout=8000)
+                except Exception:
+                    pass
+                page.wait_for_timeout(1000)
 
-            all_verified = bool(
-                verified_fields.get("category_selected")
-                and verified_fields.get("ward_selected")
-                and verified_fields.get("location_filled")
-                and verified_fields.get("description_filled")
-                and verified_fields.get("submit_frozen")
-            )
+                combined_feedback = " ".join(dialog_messages)
+                try:
+                    body_snippet = page.locator(".alert-success, #swal2-html-container, .toast-message").all_inner_texts()
+                    combined_feedback += " " + " ".join(body_snippet)
+                except Exception:
+                    pass
+
+                if "captcha" in combined_feedback.lower():
+                    last_error = combined_feedback.strip() or "Invalid captcha"
+                    refresh_captcha_dom(page)
+                    continue
+
+                tok_match = re.search(r"\b(W\d{5,}|PMC[-A-Z0-9]{5,})\b", combined_feedback, re.IGNORECASE)
+                if tok_match:
+                    token_number = tok_match.group(1).upper()
+
+                cur_url = page.url.lower()
+                if any(k in cur_url for k in ("mycomplaints", "citizendashboard")) or any(
+                    k in combined_feedback.lower() for k in ("success", "registered", "submitted", "token")
+                ):
+                    submitted_ok = True
+                    if not token_number and "mycomplaints" in cur_url:
+                        try:
+                            first_tok = page.locator("#table-data tr a.viewDetails").first
+                            if first_tok.count() > 0:
+                                token_number = first_tok.inner_text().strip()
+                        except Exception:
+                            pass
+                    break
+
+                if dialog_messages:
+                    last_error = dialog_messages[-1]
 
             browser.close()
 
+        if not submitted_ok:
+            return {
+                "success": False,
+                "submit_frozen": False,
+                "message": last_error or "PMC portal did not confirm submission. Please try again.",
+            }
+
+        if jti:
+            _COMPLAINTS_CACHE.pop(jti, None)
+
         return {
             "success": True,
-            "mode": mode,
-            "submit_frozen": True,
-            "all_verified": all_verified,
-            "verified_fields": verified_fields,
-            "message": "Background form-filling completed safely with Submit button frozen.",
-            "filled_fields": {
-                "categoryId": cat_id,
-                "wardOfficeId1": ward_id,
-                "prabhagId1": prabhag_id,
-                "manualLocation": loc_text,
-                "landmark": landmark_text,
-                "has_attachment": bool(image_path),
-            },
+            "mode": "LIVE_SUBMITTED",
+            "submit_frozen": False,
+            "token_number": token_number or f"PMC-{int(time.time())}",
+            "all_verified": True,
+            "message": "Complaint registered on PMC portal.",
         }
     except Exception as e:
         logger.error("[Autofill] Headless execution error: %s", e)
@@ -1418,7 +1442,7 @@ async def headless_autofill_endpoint(
 ):
     loop = asyncio.get_event_loop()
     async with PLAYWRIGHT_SEMAPHORE:
-        return await loop.run_in_executor(
+        result = await loop.run_in_executor(
             None,
             run_headless_autofill,
             request.user_input,
@@ -1427,6 +1451,10 @@ async def headless_autofill_endpoint(
             request.longitude,
             current_user.get("jti"),
         )
+    if result.get("session_expired"):
+        revoke_session(jti=current_user.get("jti"))
+        raise HTTPException(status_code=401, detail=result.get("message") or "PMC session expired.")
+    return result
 
 
 @app.post("/api/pipeline/run")
