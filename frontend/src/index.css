@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme="light"] {
+  --bg-canvas: #FAF8FA;
+  --bg-surface: #FFFFFF;
+  --bg-surface-subtle: #F5E6E8;
+  --bg-surface-tinted: #EFE9F3;
+  --bg-surface-hover: #D5C6E0;
+
+  --text-primary: #192A51;
+  --text-secondary: #434E6B;
+  --text-muted: #666A86;
+  --text-accent: #6E547A;
+  --text-on-brand: #FFFFFF;
+
+  --brand-primary: #192A51;
+  --brand-primary-hover: #243B6E;
+  --brand-secondary: #967AA1;
+  --brand-secondary-soft: #D5C6E0;
+
+  --border-subtle: #E8E1EC;
+  --border-default: #D5C6E0;
+  --border-strong: #AAA1C8;
+  --focus-ring: #967AA1;
+}
+
+.dark,
+[data-theme="dark"] {
+  --bg-canvas: #0D162B;
+  --bg-surface: #13203E;
+  --bg-surface-subtle: #192A51;
+  --bg-surface-tinted: #223561;
+  --bg-surface-hover: #2A3F70;
+
+  --text-primary: #F5E6E8;
+  --text-secondary: #D5C6E0;
+  --text-muted: #AAA1C8;
+  --text-accent: #D5C6E0;
+  --text-on-brand: #192A51;
+
+  --brand-primary: #D5C6E0;
+  --brand-primary-hover: #F5E6E8;
+  --brand-secondary: #967AA1;
+  --brand-secondary-soft: rgba(150, 122, 161, 0.22);
+
+  --border-subtle: rgba(170, 161, 200, 0.14);
+  --border-default: rgba(170, 161, 200, 0.24);
+  --border-strong: #967AA1;
+  --focus-ring: #D5C6E0;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-in-out;
+  }
+}
+
+/* Hide native Edge/IE password reveal & clear buttons to prevent duplicate eye icons */
+input::-ms-reveal,
+input::-ms-clear {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}

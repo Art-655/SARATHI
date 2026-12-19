@@ -1,0 +1,99 @@
+{
+  "Roads and Traffic": {
+    "Potholes": [
+      "Deep Pothole on Main Road",
+      "Potholes on Internal Colony Road",
+      "Potholes near Bus Stop",
+      "Uneven Road Patch Work"
+    ],
+    "Footpath and Walkway": [
+      "Broken Footpath Tiles",
+      "Encroachment on Footpath",
+      "Missing Curb Stone",
+      "Bollard Missing"
+    ],
+    "Road Dividers and Barriers": [
+      "Damaged Road Divider",
+      "Missing Reflective Markers",
+      "Damaged Guard Rail"
+    ],
+    "Speed Breakers": [
+      "Unauthorized Speed Breaker",
+      "Speed Breaker Painting Required",
+      "Broken Plastic Speed Breaker"
+    ]
+  },
+  "Solid Waste Management": {
+    "Garbage Disposal": [
+      "Overflowing Garbage Container",
+      "Garbage Dump on Open Plot",
+      "Garbage Not Collected from Society",
+      "Garbage Burning in Open Area"
+    ],
+    "Street Cleaning": [
+      "Daily Sweeping Not Done",
+      "Dry Leaves Accumulation",
+      "Construction Debris on Road"
+    ],
+    "Sanitation": [
+      "Public Toilet Cleaning Required",
+      "Dead Animal Removal",
+      "Dustbin Missing"
+    ]
+  },
+  "Drainage and Sewage": {
+    "Drainage Line": [
+      "Choked Drainage Line",
+      "Sewage Overflowing on Road",
+      "Broken Underground Drainage Pipe",
+      "Foul Odor from Gutter"
+    ],
+    "Manholes": [
+      "Missing Manhole Cover",
+      "Broken Manhole Cover",
+      "Manhole Level Raised or Sunk"
+    ],
+    "Storm Water Drains": [
+      "Storm Water Drain Choked",
+      "Rainwater Accumulation on Road",
+      "Chamber Cleaning Required"
+    ]
+  },
+  "Water Supply": {
+    "Water Pipeline": [
+      "Drinking Water Pipeline Leakage",
+      "Main Pipeline Burst",
+      "Valve Leakage on Road"
+    ],
+    "Supply Disruption": [
+      "No Water Supply for Multiple Days",
+      "Low Pressure Water Supply",
+      "Contaminated or Muddy Water Supply"
+    ]
+  },
+  "Electricity and Street Lights": {
+    "Street Lights": [
+      "Street Light Not Functioning at Night",
+      "Street Light Burning During Daytime",
+      "Multiple Lights Off on Entire Street",
+      "Flickering Street Light"
+    ],
+    "Poles and Wires": [
+      "Damaged Light Pole",
+      "Loose or Dangling Electric Wires",
+      "Junction Box Open on Footpath"
+    ]
+  },
+  "Garden and Tree Authority": {
+    "Tree Trimming": [
+      "Dangerous Tree Branch Overhanging Road",
+      "Fallen Tree Blocking Road",
+      "Tree Trimming near Electric Cables"
+    ],
+    "Public Parks": [
+      "Broken Children Play Equipment",
+      "Park Grass Uncut",
+      "Garden Watering Pipe Damaged"
+    ]
+  }
+}

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en" class="aui">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>New Complaint - Pune Municipal Corporation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://maxcdn.bootstrapcdn.com/bootstrap/2.3.2/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f4f6f9; padding-top: 40px; }
+.submitForm { background: #fff; border: 2px solid #ddd; border-radius: 8px; padding: 25px; margin: 20px auto; max-width: 900px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+.mandatory { color: red; }
+.form_cntrl { width: 100%; border: 1px solid #ccc; border-radius: 4px; padding: 8px; box-sizing: border-box; transition: all 0.3s ease; }
+.form_group { margin-bottom: 15px; }
+.btn-primary { background-color: #007bff; border-color: #007bff; padding: 10px 24px; font-weight: bold; border-radius: 6px; }
+.btn-primary:disabled { background-color: #94a3b8 !important; border-color: #64748b !important; cursor: not-allowed; }
+.autofill-active { border: 2px solid #10b981 !important; background-color: #f0fdf4 !important; }
+</style>
+</head>
+<body class="aui">
+<div class="container">
+  <div class="submitForm">
+    <div class="row" style="text-align: center; margin-bottom: 20px;">
+      <h3 style="color: #2b3940;">Pune Municipal Corporation — Lodge a Complaint</h3>
+      <p style="color: #666; font-size: 13px;">Official Grievance Registration Form (Citizen Charter / RTSA 2015)</p>
+    </div>
+    <form id="newComplaintForm">
+      <div class="row">
+        <div class="span6 form_group">
+          <label class="control-label">Complaint Category <span class="mandatory">*</span></label>
+          <select class="form_cntrl" id="categoryId" name="categoryId" required="required">
+            <option value="">Select Category</option>
+            <option value="48">Road, pavement, divider, pits, repair / new speed breaker / zebra crossing</option>
+            <option value="13">Road Sweeping / Toilet Cleaning / Garbage disposal</option>
+            <option value="14">Garbage Depot Complaint</option>
+            <option value="58">Water Supply</option>
+            <option value="6">Drainage</option>
+            <option value="9">Street Lights</option>
+            <option value="11">Encroachments on public premises / roads</option>
+            <option value="57">Tree Authority</option>
+            <option value="34">Stray Dogs</option>
+            <option value="21">Stray Animals</option>
+            <option value="35">Fogging / Mosquito nuisance / Dengue malaria disease</option>
+            <option value="73">Other</option>
+          </select>
+        </div>
+        <div class="span6 form_group">
+          <label class="control-label">Specific Complaint (Complaints) <span class="mandatory">*</span></label>
+          <select class="form_cntrl" id="categoryDetailId" name="categoryDetailId" required="required">
+            <option value="">Select Specific Complaint</option>
+            <option value="201">Dead Animal Removal / Carcass Disposal</option>
+            <option value="202">Deep Pothole on Main Road</option>
+            <option value="203">Garbage Bin Overflowing</option>
+            <option value="204">Pipeline Leakage / Contamination</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form_group" style="margin-top: 10px;">
+        <label><b>Address Selection Mode:</b></label>
+        <label class="radio inline">
+          <input type="radio" id="rdo-0" name="addressRadio" value="autoAddress"> Address with Map
+        </label>
+        <label class="radio inline">
+          <input type="radio" id="rdo-1" name="addressRadio" checked="checked" value="manualAddress"> Enter Complaint Address (Manual)
+        </label>
+      </div>
+
+      <div class="row" style="background: #fff8eb; border: 1px solid #ffe3ac; border-radius: 6px; padding: 15px; margin: 15px 0;">
+        <div class="span6 form_group">
+          <label class="control-label">Complaint Location (Address) <span class="mandatory">*</span></label>
+          <textarea class="form_cntrl" id="manualLocation" name="manualLocation" rows="2" maxlength="100" placeholder="Enter street / locality"></textarea>
+        </div>
+        <div class="span6 form_group">
+          <label class="control-label">Landmark</label>
+          <input class="form_cntrl" id="landmark" name="landmark" maxlength="100" placeholder="e.g. Near Goodluck Cafe / Opposite School">
+        </div>
+        <div class="span12 form_group">
+          <label class="control-label">Ward Office <span class="mandatory">*</span></label>
+          <select class="form_cntrl" id="wardOfficeId1" name="wardOfficeId1" required="required">
+            <option value="">Select Ward Office</option>
+            <option value="2">Aundh - Baner</option>
+            <option value="3">Kasba Peth</option>
+            <option value="4">Bibwewadi</option>
+            <option value="5">Dhankawadi - Katraj - Ambegaon</option>
+            <option value="6">Dhole Patil Road</option>
+            <option value="7">Ch.Shivajinagar - GholeRoad</option>
+            <option value="8">Hadapsar - Manjari</option>
+            <option value="12">Sinhgad Road</option>
+            <option value="13">Vishrambaugwada</option>
+            <option value="14">Warje - Karvenagar</option>
+            <option value="15">Yerawada-Vadgaonsheri</option>
+            <option value="16">Wanawadi</option>
+            <option value="17">Nagar Road - Wagholi</option>
+            <option value="20">Kothrud - Bavdhan</option>
+            <option value="21">Kondhwa - Undri</option>
+            <option value="22">Lashkar Water Supply</option>
+          </select>
+        </div>
+        <div class="span12 form_group" id="prabhagDiv">
+          <label class="control-label">Prabhag <span class="mandatory">*</span></label>
+          <select class="form_cntrl" id="prabhagId1" name="prabhagId1">
+            <option value="">Select Prabhag</option>
+            <option value="20">15 Manjari Budruk - Keshav Nagar - Sadesatra Nali / 15 मांजरी बुद्रुक - केशवनगर</option>
+            <option value="42">17 Ramtekdi - Malwadi - Vaiduwadi / 17 रामटेकडी - माळवाडी</option>
+            <option value="44">16 Hadapsar - Satavwadi / 16 हडपसर - सातववाडी</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form_group">
+        <label class="control-label">Description <span class="mandatory">*</span></label>
+        <textarea class="form_cntrl" id="description" name="description" rows="4" maxlength="2000" placeholder="Detailed civic description"></textarea>
+      </div>
+
+      <div class="form_group">
+        <label class="control-label">Attachments <span style="font-size: 11px; color: #64748b; font-style: italic;">(Accepted file types: jpg, jpeg, png, pdf. Max 3 MB)</span></label>
+        <div class="file-upload" style="border: 1px dashed #cbd5e1; border-radius: 6px; padding: 10px; background: #fafafa;">
+          <input type="file" id="attachments" name="attachments" accept="image/jpeg,image/png,application/pdf" style="margin-bottom: 5px;">
+          <div id="grAttach1" style="font-size: 12px; color: #475569; margin-top: 4px;">No file chosen...</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="span6 form_group">
+          <label class="control-label">Captcha Verification <span class="mandatory">*</span></label>
+          <input type="text" id="captcha" name="captcha" class="form_cntrl" placeholder="Solved Captcha Code">
+        </div>
+        <div class="span6" style="margin-top: 25px;">
+          <div id="captcha_container" style="display:inline-block;">
+            <canvas id="captcha_id" width="130" height="38" style="border: 1px solid #cbd5e1; border-radius: 4px; vertical-align: middle;"></canvas>
+            <span style="font-size: 11px; color: #64748b; margin-left: 8px;">(6-Digit OCR Captcha)</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 20px; text-align: center;">
+        <button id="btnSaveComplaint" class="btn btn-primary" type="submit">Submit Complaint</button>
+        <button class="btn" type="button" onclick="window.location.reload();">Reset</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+// Dynamic Subcategory population mimicking PMC AJAX
+const subcatMap = {
+  "13": [
+    { id: "124", name: "Removal of dead animals / मृत प्राणी उचलून नेणेबाबत" },
+    { id: "201", name: "Dead Animal Removal / Carcass Disposal" },
+    { id: "109", name: "Garbage bin overflowing / कचराकुंडी तुडुंब भरणे" },
+    { id: "106", name: "Sweeping /cleaning the road / रस्त्यावरील साफसफाई बाबत" },
+    { id: "125", name: "Burning of Garbage / कचरा जाळणे" }
+  ],
+  "48": [
+    { id: "202", name: "Deep Pothole on Main Road / रस्त्यावरील खड्डे दुरुस्ती" },
+    { id: "206", name: "Damaged Footpath / फूटपाथ दुरुस्ती" },
+    { id: "207", name: "Missing Divider / दुभाजक दुरुस्ती" }
+  ],
+  "58": [
+    { id: "204", name: "Pipeline Leakage / पाईपलाईन गळती" },
+    { id: "208", name: "No Water Supply in Area / पाणी पुरवठा खंडित" }
+  ],
+  "6": [
+    { id: "209", name: "Drainage Overflow / ड्रेनेज चोकप" },
+    { id: "210", name: "Missing Manhole Cover / मॅनहोल झाकण" }
+  ],
+  "9": [
+    { id: "211", name: "Street Lights Not Functioning / दिवे बंद" },
+    { id: "212", name: "Hanging Electrical Wire Hazard / लटकणाऱ्या तारा" }
+  ]
+};
+
+document.getElementById('categoryId').addEventListener('change', function(e) {
+  const cat = this.value;
+  const subSelect = document.getElementById('categoryDetailId');
+  subSelect.innerHTML = '<option value="">निवडा / Select Specific Complaint</option>';
+  const list = subcatMap[cat] || [
+    { id: "124", name: "Removal of dead animals / मृत प्राणी उचलून नेणेबाबत" },
+    { id: "202", name: "Deep Pothole on Main Road / रस्त्यावरील खड्डे दुरुस्ती" }
+  ];
+  list.forEach(item => {
+    const opt = document.createElement('option');
+    opt.value = item.id;
+    opt.innerText = item.name;
+    subSelect.appendChild(opt);
+  });
+});
+
+document.getElementById('wardOfficeId1')?.addEventListener('change', function(e) {
+  const wid = this.value;
+  const psel = document.getElementById('prabhagId1');
+  if (!psel) return;
+  psel.innerHTML = '<option value="">Select Prabhag</option>';
+  const prabhagMap = {
+    "8": [
+      { id: "20", name: "15 Manjari Budruk - Keshav Nagar - Sadesatra Nali / 15 मांजरी बुद्रुक - केशवनगर" },
+      { id: "42", name: "17 Ramtekdi - Malwadi - Vaiduwadi / 17 रामटेकडी - माळवाडी" },
+      { id: "44", name: "16 Hadapsar - Satavwadi / 16 हडपसर - सातववाडी" }
+    ]
+  };
+  const list = prabhagMap[wid] || prabhagMap["8"];
+  list.forEach(item => {
+    const opt = document.createElement('option');
+    opt.value = item.id;
+    opt.innerText = item.name;
+    psel.appendChild(opt);
+  });
+});
+
+// Draw realistic 6-digit captcha on canvas
+function renderCaptcha() {
+  const canvas = document.getElementById('captcha_id');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#f1f5f9';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.font = 'bold 22px monospace';
+  ctx.fillStyle = '#1e293b';
+  ctx.fillText('482910', 20, 26);
+  // Add light noise line
+  ctx.strokeStyle = '#94a3b8';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(10, 20);
+  ctx.lineTo(120, 15);
+  ctx.stroke();
+}
+window.addEventListener('DOMContentLoaded', renderCaptcha);
+renderCaptcha();
+</script>
+</body>
+</html>

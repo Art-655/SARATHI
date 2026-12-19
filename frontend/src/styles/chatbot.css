@@ -1,0 +1,669 @@
+/* Scoped SARATHI Floating Assistant Styles */
+.sarathi-chat {
+  position: fixed;
+  z-index: 9999;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  width: min(370px, calc(100vw - 28px));
+  height: min(570px, calc(100dvh - 32px));
+  min-height: 380px;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #dfe3e9;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 12px 36px rgba(15, 23, 42, 0.18);
+  font-family: inherit;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+}
+
+.sarathi-chat.is-closed {
+  width: 62px;
+  height: 62px;
+  min-height: 62px;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Chat Header */
+.sarathi-chat .chat-header {
+  display: flex;
+  height: 68px;
+  min-height: 68px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  color: #F5E6E8;
+  background: #192A51;
+  border-bottom: 1px solid rgba(213, 198, 224, 0.2);
+  user-select: none;
+}
+
+.sarathi-chat .chat-brand-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.sarathi-chat .chat-brand-icon svg,
+.sarathi-chat .chat-launcher svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+.sarathi-chat .chat-heading {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sarathi-chat .chat-heading strong {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.sarathi-chat .chat-heading span {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 11px;
+}
+
+.sarathi-chat .chat-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sarathi-chat .chat-header-btn,
+.sarathi-chat .chat-close {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: #ffffff;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.sarathi-chat .chat-header-btn:hover,
+.sarathi-chat .chat-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.sarathi-chat .chat-header-btn:active {
+  transform: rotate(180deg);
+}
+
+.sarathi-chat .chat-header-btn svg,
+.sarathi-chat .chat-close svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.2;
+}
+
+/* Chat Messages */
+.sarathi-chat .chat-messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+  padding: 16px 14px;
+  background: #f8fafc;
+  scrollbar-color: #cbd5e1 transparent;
+  scrollbar-width: thin;
+}
+
+.sarathi-chat .chat-messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sarathi-chat .chat-messages::-webkit-scrollbar-thumb {
+  border-radius: 6px;
+  background: #cbd5e1;
+}
+
+.sarathi-chat .message-row {
+  display: flex;
+  width: 100%;
+}
+
+.sarathi-chat .message-row.bot {
+  justify-content: flex-start;
+}
+
+.sarathi-chat .message-row.user {
+  justify-content: flex-end;
+}
+
+.sarathi-chat .message-bubble {
+  max-width: 90%;
+  padding: 10px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px 12px 12px 2px;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.sarathi-chat .message-row.user .message-bubble {
+  border-color: #192A51;
+  border-radius: 12px 12px 2px 12px;
+  background: #192A51;
+  color: #FFFFFF;
+}
+
+/* Typing animation */
+.sarathi-chat .typing {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  min-height: 28px;
+  padding: 8px 14px;
+}
+
+.sarathi-chat .typing i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #94a3b8;
+  animation: sarathi-typing-bounce 1s infinite ease-in-out;
+}
+
+.sarathi-chat .typing i:nth-child(2) {
+  animation-delay: 140ms;
+}
+
+.sarathi-chat .typing i:nth-child(3) {
+  animation-delay: 280ms;
+}
+
+@keyframes sarathi-typing-bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+
+/* Composer */
+.sarathi-chat .chat-composer {
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-top: 1px solid #e2e8f0;
+  background: #ffffff;
+}
+
+.sarathi-chat .chat-composer input {
+  width: 0;
+  height: 40px;
+  flex: 1;
+  padding: 0 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  outline: none;
+  background: #f1f5f9;
+  color: #0f172a;
+  font-size: 16px; /* 16px prevents iOS Safari from auto-zooming on focus */
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sarathi-chat .chat-composer input::placeholder {
+  color: #434E6B;
+  opacity: 0.8;
+}
+
+.sarathi-chat .chat-composer input:focus {
+  border-color: #967AA1;
+  background: #ffffff;
+  box-shadow: 0 0 0 2px rgba(150, 122, 161, 0.22);
+}
+
+.sarathi-chat .chat-composer button {
+  display: grid;
+  width: 38px;
+  height: 40px;
+  flex: 0 0 38px;
+  place-items: center;
+  border: 0;
+  border-radius: 10px;
+  background: #192A51;
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: background 0.15s ease, opacity 0.15s ease;
+}
+
+.sarathi-chat .chat-composer button:hover:not(:disabled) {
+  background: #243B6E;
+}
+
+.sarathi-chat .chat-composer button:disabled {
+  background: #AAA1C8;
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.sarathi-chat .chat-composer button svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+/* Attachment Button in Composer */
+.sarathi-chat .chat-composer .chat-attach-btn {
+  background: transparent;
+  color: #434E6B;
+  border: 1px solid #D5C6E0;
+  transition: all 0.15s ease;
+}
+
+.sarathi-chat .chat-composer .chat-attach-btn:hover:not(:disabled) {
+  background: #F5E6E8;
+  color: #192A51;
+  border-color: #967AA1;
+}
+
+.sarathi-chat .chat-composer .chat-attach-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Image Preview Bar */
+.sarathi-chat .chat-image-preview-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  background: #f1f5f9;
+  border-top: 1px solid #e2e8f0;
+  font-size: 11px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.sarathi-chat .preview-thumb {
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+}
+
+.sarathi-chat .preview-label {
+  flex: 1;
+}
+
+.sarathi-chat .preview-remove-btn {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 0;
+  background: #cbd5e1;
+  color: #1e293b;
+  cursor: pointer;
+  font-size: 10px;
+  line-height: 1;
+  transition: background 0.15s ease;
+}
+
+.sarathi-chat .preview-remove-btn:hover {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+/* Message Thumbnail */
+.sarathi-chat .chat-msg-thumbnail {
+  max-width: 100%;
+  max-height: 140px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  object-fit: cover;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Quick Suggestion Chips */
+.sarathi-chat .chat-quick-chips {
+  display: flex;
+  gap: 8px;
+  padding: 8px 12px 10px;
+  background: #ffffff;
+  border-top: 1px solid #f1f5f9;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  touch-action: pan-x;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.sarathi-chat .chat-quick-chips::-webkit-scrollbar {
+  display: block;
+  height: 4px;
+}
+
+.sarathi-chat .chat-quick-chips::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sarathi-chat .chat-quick-chips::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+.sarathi-chat .chat-quick-chips::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.sarathi-chat .chip-btn {
+  flex-shrink: 0;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #192A51;
+  background: #F5E6E8;
+  border: 1px solid #D5C6E0;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.sarathi-chat .chip-btn:hover:not(:disabled) {
+  background: #D5C6E0;
+  border-color: #967AA1;
+  transform: translateY(-1px);
+}
+
+.sarathi-chat .chip-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Civic Structured Action Card */
+.sarathi-chat .civic-card {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sarathi-chat .civic-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.sarathi-chat .civic-badge {
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.sarathi-chat .civic-badge.dept {
+  background: #D5C6E0;
+  color: #192A51;
+  border: 1px solid #AAA1C8;
+}
+
+.sarathi-chat .civic-badge.sla {
+  background: #F5E6E8;
+  color: #192A51;
+  border: 1px solid #D5C6E0;
+}
+
+.sarathi-chat .civic-badge.status-open {
+  background: #fef3c7;
+  color: #b45309;
+  border: 1px solid #fde68a;
+}
+
+.sarathi-chat .civic-card-location,
+.sarathi-chat .civic-card-details {
+  font-size: 11px;
+  color: #334155;
+  line-height: 1.4;
+}
+
+.sarathi-chat .civic-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.sarathi-chat .card-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border: 1px solid transparent;
+}
+
+.sarathi-chat .card-btn.copy-btn {
+  background: #ffffff;
+  color: #334155;
+  border-color: #cbd5e1;
+}
+
+.sarathi-chat .card-btn.copy-btn:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+.sarathi-chat .card-btn.lodge-btn {
+  background: #192A51;
+  color: #FFFFFF;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(25, 42, 81, 0.22);
+}
+
+.sarathi-chat .card-btn.lodge-btn:hover {
+  background: #243B6E;
+}
+
+/* Dark Mode Overrides */
+html.dark .sarathi-chat {
+  background: #13203E;
+  border-color: rgba(170, 161, 200, 0.24);
+  box-shadow: 0 14px 40px rgba(5, 10, 22, 0.55);
+}
+
+html.dark .sarathi-chat .chat-messages {
+  background: #0D162B;
+}
+
+html.dark .sarathi-chat .message-row.bot .message-bubble {
+  background: #192A51;
+  border-color: rgba(170, 161, 200, 0.22);
+  color: #F5E6E8;
+}
+
+html.dark .sarathi-chat .civic-card {
+  background: #13203E;
+  border-color: rgba(170, 161, 200, 0.22);
+}
+
+html.dark .sarathi-chat .civic-badge.dept {
+  background: rgba(150, 122, 161, 0.22);
+  color: #D5C6E0;
+  border-color: rgba(170, 161, 200, 0.35);
+}
+
+html.dark .sarathi-chat .civic-badge.sla {
+  background: rgba(213, 198, 224, 0.16);
+  color: #F5E6E8;
+  border-color: rgba(213, 198, 224, 0.35);
+}
+
+html.dark .sarathi-chat .civic-card-location,
+html.dark .sarathi-chat .civic-card-details {
+  color: #D5C6E0;
+}
+
+html.dark .sarathi-chat .card-btn.copy-btn {
+  background: #192A51;
+  border-color: rgba(170, 161, 200, 0.3);
+  color: #F5E6E8;
+}
+
+html.dark .sarathi-chat .card-btn.copy-btn:hover {
+  background: #223561;
+  color: #FFFFFF;
+}
+
+html.dark .sarathi-chat .card-btn.lodge-btn {
+  background: #D5C6E0;
+  color: #192A51;
+}
+
+html.dark .sarathi-chat .chat-quick-chips {
+  background: #13203E;
+  border-color: rgba(170, 161, 200, 0.14);
+  scrollbar-color: #967AA1 transparent;
+}
+
+html.dark .sarathi-chat .chat-quick-chips::-webkit-scrollbar-thumb {
+  background: #967AA1;
+}
+
+html.dark .sarathi-chat .chat-quick-chips::-webkit-scrollbar-thumb:hover {
+  background: #AAA1C8;
+}
+
+html.dark .sarathi-chat .chip-btn {
+  background: #192A51;
+  border-color: rgba(170, 161, 200, 0.28);
+  color: #D5C6E0;
+}
+
+html.dark .sarathi-chat .chip-btn:hover:not(:disabled) {
+  background: #D5C6E0;
+  border-color: #F5E6E8;
+  color: #192A51;
+}
+
+html.dark .sarathi-chat .chat-composer {
+  background: #13203E;
+  border-color: rgba(170, 161, 200, 0.2);
+}
+
+html.dark .sarathi-chat .chat-composer input {
+  background: #192A51;
+  border-color: rgba(170, 161, 200, 0.28);
+  color: #F5E6E8;
+}
+
+html.dark .sarathi-chat .chat-composer input:focus {
+  background: #0D162B;
+  border-color: #D5C6E0;
+}
+
+html.dark .sarathi-chat .chat-composer .chat-attach-btn {
+  color: #AAA1C8;
+  border-color: rgba(170, 161, 200, 0.28);
+}
+
+html.dark .sarathi-chat .chat-composer .chat-attach-btn:hover:not(:disabled) {
+  background: #192A51;
+  color: #F5E6E8;
+  border-color: #D5C6E0;
+}
+
+html.dark .sarathi-chat .chat-image-preview-bar {
+  background: #192A51;
+  border-color: rgba(170, 161, 200, 0.24);
+  color: #D5C6E0;
+}
+
+/* Floating Launcher Button */
+.sarathi-chat .chat-launcher {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  border: 1px solid rgba(213, 198, 224, 0.35);
+  border-radius: 50%;
+  background: #192A51;
+  color: #F5E6E8;
+  box-shadow: 0 6px 20px rgba(25, 42, 81, 0.35);
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.sarathi-chat .chat-launcher:hover {
+  transform: scale(1.06);
+  background: #243B6E;
+  box-shadow: 0 8px 24px rgba(25, 42, 81, 0.45);
+}
+
+.sarathi-chat .chat-launcher:active {
+  transform: scale(0.96);
+}
+
+@media (max-width: 480px) {
+  .sarathi-chat {
+    right: 12px;
+    bottom: 12px;
+    width: calc(100vw - 24px);
+    height: calc(100dvh - 24px);
+    max-height: 580px;
+  }
+}
+
+/* Landscape Mobile Orientation & Short Screen Heights (< 480px height) */
+@media (max-height: 480px) {
+  .sarathi-chat:not(.is-closed) {
+    right: 8px;
+    bottom: 8px;
+    min-height: 220px;
+    max-height: calc(100dvh - 16px);
+    height: calc(100dvh - 16px);
+    width: min(380px, calc(100vw - 16px));
+  }
+  .sarathi-chat .chat-header {
+    height: 52px;
+    min-height: 52px;
+  }
+  .sarathi-chat .chat-brand-icon {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+  }
+}
