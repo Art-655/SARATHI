@@ -287,8 +287,8 @@ def run_bot(mobile_number: str, password: str) -> BotResponse:
 
         try:
             logger.info("Navigating to %s for mobile %s", PMC_LOGIN_URL, mask_mobile(clean_mobile))
-            page.goto(PMC_LOGIN_URL, wait_until="domcontentloaded", timeout=20000)
-            page.wait_for_selector("#mobile", timeout=8000)
+            page.goto(PMC_LOGIN_URL, wait_until="domcontentloaded", timeout=45000)
+            page.wait_for_selector("#mobile", timeout=15000)
 
             for attempt in range(1, MAX_CAPTCHA_ATTEMPTS + 1):
                 if "citizendashboard" in page.url.lower():
@@ -302,8 +302,8 @@ def run_bot(mobile_number: str, password: str) -> BotResponse:
                         if "citizendashboard" in page.url.lower():
                             break
                         logger.info("Login form not visible on attempt %d, reloading %s", attempt, PMC_LOGIN_URL)
-                        page.goto(PMC_LOGIN_URL, wait_until="domcontentloaded", timeout=20000)
-                        page.wait_for_selector("#mobile", state="visible", timeout=8000)
+                        page.goto(PMC_LOGIN_URL, wait_until="domcontentloaded", timeout=45000)
+                        page.wait_for_selector("#mobile", state="visible", timeout=15000)
 
                 if page.input_value("#mobile", timeout=5000) != clean_mobile:
                     page.fill("#mobile", clean_mobile)
@@ -324,7 +324,7 @@ def run_bot(mobile_number: str, password: str) -> BotResponse:
                 page.click("button.btn_login")
 
                 try:
-                    page.wait_for_url("**/citizenDashboard**", timeout=5500)
+                    page.wait_for_url("**/citizenDashboard**", timeout=15000)
                     storage_state = context.storage_state()
                     citizen_name = extract_citizen_name(page)
 
@@ -416,9 +416,9 @@ def run_send_otp(mobile_number: str) -> Dict[str, Any]:
         setup_page_optimizations(page)
 
         logger.info("Requesting OTP for mobile %s", mask_mobile(clean_mobile))
-        page.goto(PMC_LOGIN_URL, wait_until="domcontentloaded", timeout=20000)
+        page.goto(PMC_LOGIN_URL, wait_until="domcontentloaded", timeout=45000)
 
-        mobile_input = page.wait_for_selector("#otpMobileNo", timeout=8000)
+        mobile_input = page.wait_for_selector("#otpMobileNo", timeout=15000)
         mobile_input.fill(clean_mobile)
 
         dialog_messages = []
@@ -569,9 +569,9 @@ def run_register(first_name: str, last_name: str, mobile_number: str, email: str
 
         try:
             logger.info("Registering citizen on %s for mobile %s", PMC_REGISTER_URL, mask_mobile(clean_mobile))
-            page.goto(PMC_REGISTER_URL, wait_until="domcontentloaded", timeout=20000)
+            page.goto(PMC_REGISTER_URL, wait_until="domcontentloaded", timeout=45000)
 
-            page.wait_for_selector("#citFirstName", timeout=8000)
+            page.wait_for_selector("#citFirstName", timeout=15000)
             page.fill("#citFirstName", first_name.strip())
             page.fill("#citLastName", last_name.strip())
             page.fill("#citMobileNumber", clean_mobile)
@@ -1281,7 +1281,7 @@ def run_headless_autofill(
             page.on("dialog", lambda d: (dialog_messages.append(d.message), d.accept()))
 
             opened_url = "https://complaint.pmc.gov.in/newComplaint"
-            page.goto(opened_url, wait_until="domcontentloaded", timeout=20000)
+            page.goto(opened_url, wait_until="domcontentloaded", timeout=45000)
             if "login" in page.url.lower():
                 browser.close()
                 return {
